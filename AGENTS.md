@@ -511,3 +511,32 @@ Pair：
 最终目标：
 
 > **任何能访问 Repo 的人或 Agent，都能只靠仓库恢复事实、理解理由并继续工作。**
+
+
+## Global Model Topology Invariant — 2026-10-01
+
+This repository explicitly adopts Guo-OS `GOS-MODEL-ROUTING-2026-10-01.1` from `feifguo/Guo-OS-v1@8dc38a710d9bf06a6b8d018ac997f3b5a4405303` for all formal engineering/development-agent work. This is a routing-only adoption; it does not otherwise change this repository's product/content governance.
+
+```text
+TOP_LEVEL_PARENT = GPT-6 Luna / Max
+ROUTINE_EXECUTOR = GPT-6 Luna / Max
+FINALIZER = GPT-6 Luna / Max
+
+SLICE_ROUTING:
+  routine_execution -> GPT-6 Luna / Max
+  difficult_bounded_reasoning -> GPT-6.1 Sol / High
+  frontier_high_failure_cost_uncertainty -> GPT-6 Astra / Medium
+
+TOP_LEVEL_STRONG_MODEL_EXCEPTION = NOT_APPROVED by default
+```
+
+Hard rules:
+- risk/whole-task difficulty never auto-selects Sol/Astra as top-level main;
+- Sol 6.1 High is the primary strong bounded reasoning slice, not the default parent;
+- Astra Medium is the narrower frontier/high-failure-cost slice;
+- after a strong-model slice, return to Luna for implementation/integration/verification/finalization;
+- Sol/Astra top-level execution requires explicit ERO `TOP_LEVEL_STRONG_MODEL_EXCEPTION = APPROVED` plus a concrete non-splittability reason;
+- mandatory Sol/Astra slices require explicit model/reasoning dispatch + returned child result;
+- formal task contracts separate `TOP_LEVEL_PARENT` from `SLICE_ROUTING`.
+
+Already-started work with an explicitly frozen topology is non-retroactive unless ERO explicitly supersedes it.
