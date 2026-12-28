@@ -513,33 +513,17 @@ Pair：
 > **任何能访问 Repo 的人或 Agent，都能只靠仓库恢复事实、理解理由并继续工作。**
 
 
-## Global Model Topology Invariant — 2026-10-01
+## 20. 课程验收和工程协作
 
-This repository explicitly adopts Guo-OS `GOS-MODEL-ROUTING-2026-10-01.1` from `feifguo/Guo-OS-v1@8dc38a710d9bf06a6b8d018ac997f3b5a4405303` for all formal engineering/development-agent work. This is a routing-only adoption; it does not otherwise change this repository's product/content governance.
+课程修订按课时预算、跨课衔接、教师可执行性、学生作品与失败回退核验；分别记录内部走查、成人试用和真实课堂证据。T1/T2 成人验证不可当成学生完成。保持 Rule Lab 安全路径、教师交付范围及母版授权边界。课堂材料不外发学生身份信息，课程内容变更无需套用软件上线流程。
 
-```text
-TOP_LEVEL_PARENT = GPT-6 Luna / Max
-ROUTINE_EXECUTOR = GPT-6 Luna / Max
-FINALIZER = GPT-6 Luna / Max
+新工作按 Guo-OS 80c3ebec046d861c49203c0a39e944c223f66c75 的 99-System/Codex主导工程任务规则.md §3 与当前Agent Profile路由.md §6 执行。Codex 主代理（ERO）复核仓库事实、组织验证和记录结论。负责人决定业务方向、费用和最终验收。冻结任务及原有授权保持有效。
 
-SLICE_ROUTING:
-  routine_execution -> GPT-6 Luna / Max
-  difficult_bounded_reasoning -> GPT-6.1 Sol / High
-  frontier_high_failure_cost_uncertainty -> GPT-6 Astra / Medium
+仅工程任务按全局 CODEX_DEV_ROUTE 选择 PLUS 或 PRO100。Astra 负责设计终审，PRO100 直接完成高风险核心，PLUS 由获准的 OpenCode 主开发。Luna Max 做工具核对。未指定沿用 PLUS，未知或不可用时说明。无需为普通内容编辑派发开发任务。
 
-TOP_LEVEL_STRONG_MODEL_EXCEPTION = NOT_APPROVED by default
-```
+在已批准范围内连续完成，重要结论注明来源、版本、验证范围及未验证项。涉及重大权限、安全或合同指定独审时由 Guo-OS 安排具名独立审核，核对冻结版本和反例，不以实施者自审替代。常规修订按影响核验，不新增逐步审批。
 
-Hard rules:
-- risk/whole-task difficulty never auto-selects Sol/Astra as top-level main;
-- Sol 6.1 High is the primary strong bounded reasoning slice, not the default parent;
-- Astra Medium is the narrower frontier/high-failure-cost slice;
-- after a strong-model slice, return to Luna for implementation/integration/verification/finalization;
-- Sol/Astra top-level execution requires explicit ERO `TOP_LEVEL_STRONG_MODEL_EXCEPTION = APPROVED` plus a concrete non-splittability reason;
-- mandatory Sol/Astra slices require explicit model/reasoning dispatch + returned child result;
-- formal task contracts separate `TOP_LEVEL_PARENT` from `SLICE_ROUTING`.
-
-Already-started work with an explicitly frozen topology is non-retroactive unless ERO explicitly supersedes it.
+同一任务续接时先查现行入口和受影响的记录，保留项目必读与预检要求。证据适用范围未变时引用原件，逐项保留失败与恢复依据。原授权覆盖的交接和复审直接继续，已发未知先核账，不重发。
 
 ## Codex 会话协作
 
